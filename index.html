@@ -232,7 +232,9 @@ button{font:inherit;color:inherit}
 .dec-row:hover{background:var(--lc-hover)}
 .d-no{width:16px;height:16px;border-radius:50%;background:var(--lc-ink);color:#fff;font-size:9px;display:grid;place-items:center;font-weight:600}
 .dec-title{font-size:10px;color:var(--lc-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.risk-row{display:grid;grid-template-columns:36px minmax(0,1fr);gap:6px;align-items:center;height:var(--lc-row-h);padding:0 4px;border-bottom:1px solid var(--lc-line);border-radius:3px;cursor:default}
+.risk-row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:6px;align-items:center;height:var(--lc-row-h);padding:0 4px;border-bottom:1px solid var(--lc-line);border-radius:3px;cursor:default}
+.risk-row>*{min-width:0}
+.risk-row .pill{max-width:104px;justify-content:flex-start;overflow:hidden;text-overflow:ellipsis;display:inline-flex}
 .risk-row:last-child{border-bottom:0}
 .risk-row:hover{background:var(--lc-hover)}
 .risk-title{font-size:10px;color:var(--lc-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -339,25 +341,42 @@ button{font:inherit;color:inherit}
   html,body{overflow:auto;height:auto}
   .app{height:auto;min-height:100vh}
   .page{flex:none}
-  .hero{flex:none;grid-template-columns:minmax(0,1fr);gap:6px}
+  .hero{flex:none;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
   .hero .concl{border-right:0;border-bottom:1px solid var(--mon-line);padding:0 0 5px}
+  .hero .cl-v{-webkit-line-clamp:3}
+  .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
   .workspace{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}
   .timeline-card,.card-dec,.card-scores,.card-detail,.card-flow,.card-chain,.card-tasks,.card-workflows{grid-column:auto;grid-row:auto}
-  .timeline-card{grid-column:1/-1;min-height:280px}
+  .timeline-card{grid-column:1/-1;min-height:0}
   .card-chain{grid-column:span 2}
   .card-workflows{grid-column:1/-1}
-  .lc-card{min-height:240px}
-  .timeline-card{min-height:320px}
+  .lc-card{min-height:0}
   .timeline-card .scroll{max-height:360px}
   .tiles{min-height:220px}
-  .topbar{overflow-x:auto}
+  .wf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .topbar{height:auto;min-height:38px;flex-wrap:wrap;overflow:visible;padding:4px 8px;gap:6px}
+  .brand-sub{display:none}
+  .top-spacer{display:none}
+  .top-right{flex:1 1 100%;justify-content:flex-end;flex-wrap:wrap;white-space:normal;gap:4px}
 }
 @media (max-width:899px){
   .workspace{grid-template-columns:minmax(0,1fr)}
   .card-chain{grid-column:auto}
-  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   .card-scores{min-height:280px}
   .statusbar .sb-right{display:none}
+  .hero .cl-v{-webkit-line-clamp:unset;display:block;overflow:visible}
+  .timeline-card .scroll{max-height:420px}
+  .wf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chain-row{flex-wrap:wrap;overflow:visible}
+  .node{flex:1 1 140px}
+  .arrow{display:none}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dec-row{grid-template-columns:18px minmax(0,1fr) minmax(0,90px)}
+  .dec-row .pill{width:100%;overflow:hidden;text-overflow:ellipsis}
+  .rrow{grid-template-columns:106px minmax(0,1fr) 30px}
+  .topbar{padding:5px 8px}
+  .brand-title{font-size:11.5px;white-space:normal;line-height:1.25}
 }
 </style>
 </head>
