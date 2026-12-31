@@ -638,7 +638,7 @@
             "note": "Owner 12-31 11:51「确认ok」"
           },
           {
-            "name": "王莹的JZT数据agent（同步全团队）",
+            "name": "王莹的JZT数据agent（同步）",
             "step": "同步全团队",
             "state": "green",
             "stateLabel": "已生效",
@@ -648,7 +648,6 @@
       },
       {
         "title": "日常链",
-        "sub": "盯盘诊断全链路负责（V4）",
         "nodes": [
           {
             "name": "王莹的JZT盯盘agent（巡查/诊断/调整项）",
