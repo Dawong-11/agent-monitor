@@ -585,32 +585,32 @@
     ],
     "chains": [
       {
-        "title": "月度规划链（Plan）",
+        "title": "月度链",
         "nodes": [
           {
             "name": "王莹的JZT数据agent（数据整理）",
             "step": "数据",
             "state": "green",
             "stateLabel": "已完成",
-            "note": "LC-8306 预算前数据整理包：3 标准文件、12 sheet、缺口台账已关闭；数据周期 12/1–12/29"
+            "note": "LC-8306 预算前数据整理包：3 标准文件、缺口台账已关闭"
           },
           {
             "name": "王莹的JZT复盘agent（复盘建议）",
-            "step": "分析",
+            "step": "复盘",
             "state": "green",
             "stateLabel": "已完成",
-            "note": "LC-8307 复盘分析与建议：Owner 12-30 20:55 确认放行"
+            "note": "LC-8307 复盘分析与建议：Owner 12-30 确认放行"
           },
           {
-            "name": "王莹的JZT策略agent（策略/费用/KPI）",
+            "name": "王莹的JZT策略agent（策略/KPI）",
             "step": "策略",
             "state": "green",
             "stateLabel": "已完成",
-            "note": "LC-8308 v3：Owner 确认，11:41 done"
+            "note": "LC-8308 v3：Owner 确认，12-31 11:41 done"
           },
           {
             "name": "Owner 审批",
-            "step": "闸门 B",
+            "step": "审批",
             "state": "green",
             "stateLabel": "已确认",
             "note": "Owner 12-31 11:51 确认 ok"
@@ -620,121 +620,80 @@
             "step": "基线",
             "state": "green",
             "stateLabel": "已生效",
-            "note": "LC-8309 月度基线与运行配置表 v1 11:44:01 写入并即刻生效（11:49 done）"
+            "note": "LC-8309 月度基线与运行配置表 v1 11:44:01 写入并生效"
           }
         ]
       },
       {
-        "title": "日常循环（Do）｜盯盘诊断全链路负责（V4）",
-        "sub": "盯盘诊断一个 Agent 负责巡查/诊断/调整建议/风控校验/后台实操；Owner L2 逐单审批后执行",
-        "rows": [
-          {
-            "label": "巡查与诊断",
-            "nodes": [
-              {
-                "name": "王莹的JZT盯盘agent（巡查/异常识别/调整项）",
-                "step": "日常循环",
-                "state": "yellow",
-                "stateLabel": "V4 运行中",
-                "note": "6 轮/日巡查 + 看板更新；异常识别；10:20/14:20/18:20 三次巡检输出调整项；12-31 10:20 复盘 4/5 店、12:20 第 2 轮验证中；待重登 POP/商智账号"
-              }
-            ]
-          },
-          {
-            "label": "校验 / 审批 / 执行",
-            "nodes": [
-              {
-                "name": "风控校验（内置 Skill）",
-                "step": "前置校验",
-                "state": "yellow",
-                "stateLabel": "内置校验",
-                "note": "盯盘诊断绑定 Skill《京东投放风控》前置校验（不再独立风控 Agent）"
-              },
-              {
-                "name": "Owner L2 审批",
-                "step": "逐单审批",
-                "state": "yellow",
-                "stateLabel": "逐单审批",
-                "note": "L3 暂不启用；未审批不执行"
-              },
-              {
-                "name": "王莹的JZT盯盘agent（后台实操）",
-                "step": "唯一执行",
-                "state": "yellow",
-                "stateLabel": "唯一执行",
-                "note": "唯一执行入口：干跑/幂等/限频/前后校验/审计留痕/回滚；未验证前按操作单+人工代执行"
-              }
-            ]
-          },
-          {
-            "label": "结果回流",
-            "nodes": [
-              {
-                "name": "王莹的JZT数据agent",
-                "step": "数据回流",
-                "state": "green",
-                "stateLabel": "稳定运行",
-                "note": "数据源/日更/看板/口径对账/月度基线；12-31 LC-6609 11:18 20/20 至 12-30、看板发布校验通过"
-              },
-              {
-                "name": "王莹的JZT复盘agent",
-                "step": "复盘回流",
-                "state": "green",
-                "stateLabel": "稳定运行",
-                "note": "周度/临时/月年复盘与建议"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "title": "调度与独立并行",
+        "title": "日常链",
+        "sub": "盯盘诊断全链路负责（V4）",
         "nodes": [
           {
-            "name": "王莹的调度agent（总控）",
+            "name": "王莹的JZT盯盘agent（巡查/诊断/调整项）",
+            "step": "巡查/诊断",
+            "state": "yellow",
+            "stateLabel": "运行中",
+            "note": "6 轮/日巡查+看板更新、异常识别、三次巡检调整项；12-31 10:20 4/5 店、12:20 第 2 轮验证中"
+          },
+          {
+            "name": "风控校验（内置 Skill）",
+            "step": "校验",
+            "state": "yellow",
+            "stateLabel": "内置校验",
+            "note": "盯盘诊断绑定 Skill《京东投放风控》：权限/预算/阈值/合规/回滚校验（不再独立风控 Agent）"
+          },
+          {
+            "name": "Owner L2 审批",
+            "step": "审批",
+            "state": "yellow",
+            "stateLabel": "逐单审批",
+            "note": "L3 暂不启用；未审批不执行"
+          },
+          {
+            "name": "王莹的JZT盯盘agent（后台实操）",
+            "step": "执行",
+            "state": "yellow",
+            "stateLabel": "唯一执行",
+            "note": "唯一执行入口：干跑/幂等/限频/前后校验/审计留痕/回滚；结果回流数据运营与复盘分析"
+          }
+        ]
+      },
+      {
+        "title": "独立链",
+        "nodes": [
+          {
+            "name": "王莹的调度agent（总控/监测）",
             "step": "总控",
             "state": "yellow",
             "stateLabel": "运行中",
             "note": "任务编排/审批路由/SLA/监测日周月报；只读监测不执行投放"
           },
           {
-            "name": "王莹的JZT数据agent",
-            "step": "数据/看板/基线",
+            "name": "王莹的FS数据agent（FS/AIPS 数据）",
+            "step": "FS投放",
             "state": "green",
             "stateLabel": "稳定运行",
-            "note": "数据源自动下载、看板维护、口径对账、月度基线"
+            "note": "品牌AIPS数据月度更新/维护、品牌投放FS数据更新；12-31 FS+AIPS 72/72 校验 PASS"
           },
           {
-            "name": "王莹的JZT复盘agent",
-            "step": "独立复盘域",
-            "state": "green",
-            "stateLabel": "稳定运行",
-            "note": "周度/临时/月年复盘"
+            "name": "品牌盯盘（待建）",
+            "step": "待建",
+            "state": "gray",
+            "stateLabel": "待建 P1",
+            "note": "P1 待建；当前由王莹的FS数据agent承接 FS 费用管控/审核清单"
           },
           {
-            "name": "王莹的JZT策略agent",
-            "step": "月度规划",
-            "state": "green",
-            "stateLabel": "已完成",
-            "note": "2027-01 月度链策略/费用/KPI 已确认"
-          }
-        ]
-      },
-      {
-        "title": "FS 投放（独立并行）",
-        "nodes": [
-          {
-            "name": "王莹的FS数据agent（FS投放·独立并行）",
-            "step": "品牌AIPS/FS数据",
-            "state": "green",
-            "stateLabel": "运行中（独立并行）",
-            "note": "品牌AIPS数据月度更新/维护、品牌投放FS数据更新；12-31 FS+AIPS 数据更新 72/72 校验 PASS；调度只读监测不干预"
+            "name": "AI内容裂变（待创建）",
+            "step": "待创建",
+            "state": "gray",
+            "stateLabel": "待创建",
+            "note": "负责 Agent 待创建；输入/输出/SOP 未定义"
           }
         ]
       }
     ],
-    "chainHint": "2026-12-31 12:00 快照 · 按 Agent 实际名字：1总调度 + 4京东投放 + 1 FS投放",
-    "chainNote": "运行链路：月度规划链（数据运营→复盘分析→策略优化→Owner审批→数据运营同步）+ 日常循环（盯盘诊断V4全链路负责）+ 调度与独立并行 + FS投放；风控/计划统筹/执行专员/素材设计已归档并入盯盘诊断"
+    "chainHint": "2026-12-31 12:00 快照 · 月度链 / 日常链 / 独立链",
+    "chainNote": "运行链路精简为 3 组：月度链（数据运营→复盘分析→策略优化→Owner 审批→数据运营同步）、日常链（盯盘诊断 V4 全链路：巡查/诊断→内置风控校验→Owner L2→后台实操唯一执行）、独立链（调度 + FS投放 + 待建品牌盯盘/待创建 AI内容裂变）"
   },
   "taskSummary": {
     "total": 28,
