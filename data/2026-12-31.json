@@ -46,11 +46,17 @@
       "value": "0",
       "sub": "无红线；历史归档不计入活跃",
       "tone": "ok"
+    },
+    {
+      "label": "工作流覆盖",
+      "value": "10 / 15",
+      "sub": "已跑通 10 · 部分跑通 3 · 未跑通 2（工作流在线表 12-31 快照）",
+      "tone": "warn"
     }
   ],
   "scores": [
     {
-      "agent": "调度 Agent",
+      "agent": "王莹的调度agent",
       "card": "LC-6507",
       "score": 85,
       "level": "B",
@@ -91,15 +97,19 @@
         "V4/A/容器：LC-8310 cancelled/并入 LC-7006；LC-8341 容器 backlog（挂 LC-6511/工作窝）；日常循环统一由 LC-7006 承接（工作窝/父链 LC-6233→LC-6511→LC-8341→LC-7006；6 轮标准/20:00 日终不写钉钉表/职责②③④仅 10:20/14:20/18:20 写入在线表/规则沉淀入《规则库》）；唤醒 5 轮 `20 10,12,14,16,18`+20:00 日终 `0 20` next 12:20/20:00；盯盘新增 Skill《盯盘诊断日常巡检与调整》（3 项，全队 13 项/5 活跃）；监测 Skill V4 基准待 Owner 确认",
         "12-30 20:00 日终失败（dsh stream ended）→12-31 10:20 复盘补记 12-30 日终 P0 4/P1 8/R5-A1/在线表 +26/表内 116；下一轮 12:20 第2轮（不写表）；18:20/20:00 待执行；18:00 LC-7024 首期月报（2026-12）待执行；18:30 LC-7023 当日最终+唯一汇报待执行；2027-01-01 18:00 下期周报；12-30 18:30 最终+唯一汇报已完成"
       ],
-      "group": "总调度",
+      "group": "总调度（王莹的调度agent）",
       "boundary": "总控 / 编排",
       "verified": true,
       "observe": false,
       "self": true,
-      "stateTone": "warn"
+      "stateTone": "warn",
+      "workflowCount": 1,
+      "workflowNames": [
+        "团队-Agent 运行监测 / 能力评估与优化闭环（含日报 / 周报 / 月报）"
+      ]
     },
     {
-      "agent": "数据运营",
+      "agent": "王莹的JZT数据agent",
       "card": "LC-6510",
       "score": 84,
       "level": "B",
@@ -144,15 +154,23 @@
         "12-31 LC-6604 11:00 检查 11:01:04 未出图→11:18 联动→11:19 出图/钉钉发送 SUCCESS→11:46 一次性复核完成；15:00 最终待执行；12-30 15:00 最终已完成/今天不再检查",
         "格式 E -5.0 待整改（评论含业务数值，监测不抄录）；DWS v1.0.74+重授权 12-30/31 连续成功；配置并发/登录态失效仍存（12-31 首轮 13/20）；POP 预检/错峰待批"
       ],
-      "group": "数据运营",
+      "group": "京东数据（王莹的JZT数据agent）",
       "boundary": "L0 只读",
       "verified": true,
       "observe": false,
       "self": false,
-      "stateTone": "warn"
+      "stateTone": "warn",
+      "workflowCount": 5,
+      "workflowNames": [
+        "JD月度预算前数据整理包",
+        "JD月度目标审批与基线写入同步",
+        "JD 数据源自动下载",
+        "JD 京准通看板维护",
+        "JD 费用进度与目标达成统计"
+      ]
     },
     {
-      "agent": "盯盘诊断",
+      "agent": "王莹的JZT盯盘agent",
       "card": "LC-6511",
       "score": 76,
       "level": "C",
@@ -197,15 +215,20 @@
         "12-30 20:00 第6轮日终失败（dsh session/prompt failed: DeepSeek Messages stream ended）；与 12-29 20:00 发布超时/重试失败类似，日终稳定性待平台/盯盘核实",
         "V4/A/容器：LC-8310 cancelled/并入 LC-7006；LC-8341 容器 backlog；唤醒 5 轮+20:00 日终 next 12:20/20:00；新增 Skill《盯盘诊断日常巡检与调整》（3 项，全队 13 项/5 活跃）；22 个非 Issue 运行来源待核实；钉钉表条数历史口径 77/39/82/49/70/90/116 待复核；监测 Skill V4 基准待 Owner 确认"
       ],
-      "group": "盯盘诊断（V4 日常循环全链路负责）",
+      "group": "京东盯盘（王莹的JZT盯盘agent · V4 日常循环全链路负责）",
       "boundary": "L0 只读",
       "verified": true,
       "observe": false,
       "self": false,
-      "stateTone": "warn"
+      "stateTone": "warn",
+      "workflowCount": 2,
+      "workflowNames": [
+        "JD 日常盯盘巡查与看板更新",
+        "JD 调整 / 异常 / 动作输出与后台实操"
+      ]
     },
     {
-      "agent": "策略优化",
+      "agent": "王莹的JZT策略agent",
       "card": "LC-6512",
       "score": 88,
       "level": "B",
@@ -242,15 +265,19 @@
       "gaps": [
         "LC-8308 done（Stage3 2027-01 策略方案与目标制定；Owner 11:13 追加格式+1 项加费例外修改→v3 交付→Owner 11:28 确认待决策 2/5/6→11:41 done）；LC-8309 月度基线与运行配置表 v1 11:44:01 写入并即刻生效（LC-8309_2027-01_baseline_v1；targets/running_config confirmed；4 个 03 原件哈希未变）；LC-8305 11:51:08 Owner「确认ok」/11:51:21 done；LC-8306/8307/8308/8309/8305 全 done；4 阶段归档 2027-01；目标/费用/ROI/GMV 数值不抄录"
       ],
-      "group": "策略优化（月度规划）",
+      "group": "京东策略（王莹的JZT策略agent · 月度规划）",
       "boundary": "L1·L3（当前 L2 审批）",
       "verified": true,
       "observe": false,
       "self": false,
-      "stateTone": "ok"
+      "stateTone": "ok",
+      "workflowCount": 1,
+      "workflowNames": [
+        "JD月度策略方案与目标制定"
+      ]
     },
     {
-      "agent": "复盘分析",
+      "agent": "王莹的JZT复盘agent",
       "card": "LC-6518",
       "score": 88,
       "level": "B",
@@ -287,17 +314,22 @@
       "gaps": [
         "LC-8307 done（2027-01 复盘分析与建议；Owner 12-30 20:55 确认放行；按异动排序规则修订；归档 1 标准 xlsx）；LC-8514 cancelled（清理 LC-8307 误触回执评论，自查自删，未改 LC-8307）；LC-8308/LC-8309/LC-8305 全 done（2027-01 基线 v1 11:44:01 生效；Owner 11:51 确认ok）；2027-01 月度链归档完成"
       ],
-      "group": "复盘分析（独立复盘域）",
+      "group": "京东复盘（王莹的JZT复盘agent · 独立复盘域）",
       "boundary": "L0 只读",
       "verified": true,
       "observe": false,
       "self": false,
-      "stateTone": "ok"
+      "stateTone": "ok",
+      "workflowCount": 2,
+      "workflowNames": [
+        "JD月度预算前分析与建议",
+        "JD 周度 / 月度 / 临时专项投放复盘"
+      ]
     },
     {
-      "agent": "FS投放",
+      "agent": "王莹的FS数据agent",
       "card": "FS投放",
-      "group": "FS投放（独立并行）",
+      "group": "品牌数据（王莹的FS数据agent · 独立并行）",
       "boundary": "独立并行：品牌AIPS数据月度更新/维护、品牌投放FS数据更新；不执行投放动作",
       "skillCount": 5,
       "level": "B",
@@ -338,6 +370,11 @@
       ],
       "gaps": [
         "2026-12-29 2 位新创作者达人等级待确认；LC-6998 品牌投放月度AIPS数据更新 todo 未启动"
+      ],
+      "workflowCount": 2,
+      "workflowNames": [
+        "品牌-FS 数据日度更新",
+        "品牌-AIPS 月度看板"
       ]
     }
   ],
@@ -473,21 +510,21 @@
         "title": "月度规划链（Plan）",
         "nodes": [
           {
-            "name": "数据运营（数据整理）",
+            "name": "王莹的JZT数据agent（数据整理）",
             "step": "数据",
             "state": "green",
             "stateLabel": "已完成",
             "note": "LC-8306 预算前数据整理包：3 标准文件、12 sheet、缺口台账已关闭；数据周期 12/1–12/29"
           },
           {
-            "name": "复盘分析（复盘建议）",
+            "name": "王莹的JZT复盘agent（复盘建议）",
             "step": "分析",
             "state": "green",
             "stateLabel": "已完成",
             "note": "LC-8307 复盘分析与建议：Owner 12-30 20:55 确认放行"
           },
           {
-            "name": "策略优化（策略/费用/KPI）",
+            "name": "王莹的JZT策略agent（策略/费用/KPI）",
             "step": "策略",
             "state": "green",
             "stateLabel": "已完成",
@@ -501,7 +538,7 @@
             "note": "Owner 12-31 11:51 确认 ok"
           },
           {
-            "name": "数据运营（同步全团队）",
+            "name": "王莹的JZT数据agent（同步全团队）",
             "step": "基线",
             "state": "green",
             "stateLabel": "已生效",
@@ -517,7 +554,7 @@
             "label": "巡查与诊断",
             "nodes": [
               {
-                "name": "盯盘诊断（巡查/异常识别/调整项）",
+                "name": "王莹的JZT盯盘agent（巡查/异常识别/调整项）",
                 "step": "日常循环",
                 "state": "yellow",
                 "stateLabel": "V4 运行中",
@@ -543,7 +580,7 @@
                 "note": "L3 暂不启用；未审批不执行"
               },
               {
-                "name": "盯盘诊断（后台实操）",
+                "name": "王莹的JZT盯盘agent（后台实操）",
                 "step": "唯一执行",
                 "state": "yellow",
                 "stateLabel": "唯一执行",
@@ -555,14 +592,14 @@
             "label": "结果回流",
             "nodes": [
               {
-                "name": "数据运营",
+                "name": "王莹的JZT数据agent",
                 "step": "数据回流",
                 "state": "green",
                 "stateLabel": "稳定运行",
                 "note": "数据源/日更/看板/口径对账/月度基线；12-31 LC-6609 11:18 20/20 至 12-30、看板发布校验通过"
               },
               {
-                "name": "复盘分析",
+                "name": "王莹的JZT复盘agent",
                 "step": "复盘回流",
                 "state": "green",
                 "stateLabel": "稳定运行",
@@ -576,28 +613,28 @@
         "title": "调度与独立并行",
         "nodes": [
           {
-            "name": "调度 Agent（总控）",
+            "name": "王莹的调度agent（总控）",
             "step": "总控",
             "state": "yellow",
             "stateLabel": "运行中",
             "note": "任务编排/审批路由/SLA/监测日周月报；只读监测不执行投放"
           },
           {
-            "name": "数据运营",
+            "name": "王莹的JZT数据agent",
             "step": "数据/看板/基线",
             "state": "green",
             "stateLabel": "稳定运行",
             "note": "数据源自动下载、看板维护、口径对账、月度基线"
           },
           {
-            "name": "复盘分析",
+            "name": "王莹的JZT复盘agent",
             "step": "独立复盘域",
             "state": "green",
             "stateLabel": "稳定运行",
             "note": "周度/临时/月年复盘"
           },
           {
-            "name": "策略优化",
+            "name": "王莹的JZT策略agent",
             "step": "月度规划",
             "state": "green",
             "stateLabel": "已完成",
@@ -609,7 +646,7 @@
         "title": "FS 投放（独立并行）",
         "nodes": [
           {
-            "name": "FS投放（王莹的FS数据agent）",
+            "name": "王莹的FS数据agent（FS投放·独立并行）",
             "step": "品牌AIPS/FS数据",
             "state": "green",
             "stateLabel": "运行中（独立并行）",
@@ -618,7 +655,7 @@
         ]
       }
     ],
-    "chainHint": "2026-12-31 12:00 快照 · 1总调度 + 4京东投放Agent + 1 FS投放Agent",
+    "chainHint": "2026-12-31 12:00 快照 · 按 Agent 实际名字：1总调度 + 4京东投放 + 1 FS投放",
     "chainNote": "运行链路：月度规划链（数据运营→复盘分析→策略优化→Owner审批→数据运营同步）+ 日常循环（盯盘诊断V4全链路负责）+ 调度与独立并行 + FS投放；风控/计划统筹/执行专员/素材设计已归档并入盯盘诊断"
   },
   "taskSummary": {
@@ -633,7 +670,7 @@
   },
   "agentStats": [
     {
-      "agent": "调度 Agent",
+      "agent": "王莹的调度agent",
       "group": "总调度",
       "skills": 2,
       "skillNames": [
@@ -656,11 +693,15 @@
         "跨 Agent 监测与评分",
         "统一日报/周报/月报",
         "月度规划链编排（V3）"
+      ],
+      "workflowCount": 1,
+      "workflowNames": [
+        "团队-Agent 运行监测 / 能力评估与优化闭环（含日报 / 周报 / 月报）"
       ]
     },
     {
-      "agent": "数据运营",
-      "group": "数据运营",
+      "agent": "王莹的JZT数据agent",
+      "group": "京东数据",
       "skills": 6,
       "skillNames": [
         "dws",
@@ -688,11 +729,19 @@
         "预算前数据包",
         "月度基线写入与小队同步",
         "跨任务登录恢复联动"
+      ],
+      "workflowCount": 5,
+      "workflowNames": [
+        "JD月度预算前数据整理包",
+        "JD月度目标审批与基线写入同步",
+        "JD 数据源自动下载",
+        "JD 京准通看板维护",
+        "JD 费用进度与目标达成统计"
       ]
     },
     {
-      "agent": "盯盘诊断",
-      "group": "盯盘诊断（V4 日常循环全链路负责）",
+      "agent": "王莹的JZT盯盘agent",
+      "group": "京东盯盘（V4 日常循环全链路）",
       "skills": 3,
       "skillNames": [
         "京准通投放盯盘",
@@ -718,11 +767,16 @@
         "风控校验/熔断与审计留痕（V4 承接）",
         "后台实操/唯一执行入口（V4 承接）",
         "日常巡检与调整（盯盘诊断日常巡检与调整 Skill）"
+      ],
+      "workflowCount": 2,
+      "workflowNames": [
+        "JD 日常盯盘巡查与看板更新",
+        "JD 调整 / 异常 / 动作输出与后台实操"
       ]
     },
     {
-      "agent": "策略优化",
-      "group": "策略优化（月度规划）",
+      "agent": "王莹的JZT策略agent",
+      "group": "京东策略（月度规划）",
       "skills": 1,
       "skillNames": [
         "京东投放月度预算策略与目标制定"
@@ -740,11 +794,15 @@
         "月度预算策略与目标制定",
         "周度建议输入",
         "目标回填（待 Owner 确认后）"
+      ],
+      "workflowCount": 1,
+      "workflowNames": [
+        "JD月度策略方案与目标制定"
       ]
     },
     {
-      "agent": "复盘分析",
-      "group": "复盘分析（独立复盘域）",
+      "agent": "王莹的JZT复盘agent",
+      "group": "京东复盘（独立复盘域）",
       "skills": 1,
       "skillNames": [
         "京东投放预算前复盘分析与建议"
@@ -762,11 +820,16 @@
         "预算前复盘分析",
         "周度/月度复盘",
         "周度建议输入"
+      ],
+      "workflowCount": 2,
+      "workflowNames": [
+        "JD月度预算前分析与建议",
+        "JD 周度 / 月度 / 临时专项投放复盘"
       ]
     },
     {
-      "agent": "FS投放",
-      "group": "FS投放（独立并行）",
+      "agent": "王莹的FS数据agent",
+      "group": "品牌数据（FS投放·独立并行）",
       "skills": 5,
       "skillNames": [
         "FS盯盘诊断",
@@ -789,6 +852,11 @@
         "品牌投放FS数据更新",
         "FS日常监控调整表更新/审核/执行",
         "数据校验/对账"
+      ],
+      "workflowCount": 2,
+      "workflowNames": [
+        "品牌-FS 数据日度更新",
+        "品牌-AIPS 月度看板"
       ]
     },
     {
@@ -826,7 +894,7 @@
     {
       "id": "LC-5879",
       "title": "京东京准通看板维护",
-      "owner": "数据运营",
+      "owner": "王莹的JZT数据agent",
       "status": "in_review",
       "statusLabel": "持续 in_review（12-31 已更新至 2026-12-30，数据周期一致/目标齐全）",
       "statusTone": "ok",
@@ -836,7 +904,7 @@
     {
       "id": "LC-6604",
       "title": "费用使用与目标达成进度统计",
-      "owner": "数据运营",
+      "owner": "王莹的JZT数据agent",
       "status": "in_review",
       "statusLabel": "持续 in_review（12-31 11:19 今日看板图钉钉发送 SUCCESS/11:46 复核确认；15:00 最终待执行）",
       "statusTone": "ok",
@@ -846,7 +914,7 @@
     {
       "id": "LC-6609",
       "title": "投放数据源自动下载",
-      "owner": "数据运营",
+      "owner": "王莹的JZT数据agent",
       "status": "in_review",
       "statusLabel": "持续 in_review（12-31 重跑 20/20 至 12-30 完成/数据源已替换/云校验通过 commit 34f3cf2d）",
       "statusTone": "ok",
@@ -856,7 +924,7 @@
     {
       "id": "LC-7347",
       "title": "在京东业务预算表更新放MTD投放费用",
-      "owner": "数据运营",
+      "owner": "王莹的JZT数据agent",
       "status": "in_review",
       "statusLabel": "持续 in_review（12-31 12 月表最后工作日更新完成 v480 回读一致；早于 11:00）",
       "statusTone": "ok",
@@ -866,7 +934,7 @@
     {
       "id": "LC-7002",
       "title": "京准通三时段盯盘｜试运行",
-      "owner": "盯盘诊断",
+      "owner": "王莹的JZT盯盘agent",
       "status": "done",
       "statusLabel": "已完成（Owner 侧确认 done）",
       "statusTone": "ok",
@@ -876,7 +944,7 @@
     {
       "id": "LC-7023",
       "title": "Agent 运行监测与统一日报（11:00–17:00 每小时更新 · 18:30 汇报）",
-      "owner": "调度 Agent",
+      "owner": "王莹的调度agent",
       "status": "in_review",
       "statusLabel": "持续 in_review（12-31 12:00 静默快照；18:30 最终待执行）",
       "statusTone": "ok",
@@ -886,7 +954,7 @@
     {
       "id": "LC-7024",
       "title": "Agent 运行周报与月报（每周五 18:00 · 每月最后一个工作日 18:00）",
-      "owner": "调度 Agent",
+      "owner": "王莹的调度agent",
       "status": "in_review",
       "statusLabel": "持续 in_review（12-31 18:00 首期月报 2026-12 待执行）",
       "statusTone": "ok",
@@ -896,7 +964,7 @@
     {
       "id": "LC-7478",
       "title": "12 月从 0 重建月度策略 + 周五 19:00 最小闭环落地（Owner 已确认 4 项口径）",
-      "owner": "调度 Agent",
+      "owner": "王莹的调度agent",
       "status": "done",
       "statusLabel": "已完成（Owner 12-28 16:06:32 验收收口 done）",
       "statusTone": "ok",
@@ -907,7 +975,7 @@
     {
       "id": "LC-7479",
       "title": "11 月 by 品销售+投放数据包 + 12 月预算/目标基线（12/23 15:00 前）",
-      "owner": "数据运营",
+      "owner": "王莹的JZT数据agent",
       "status": "done",
       "statusLabel": "已完成（Owner 确认 done）",
       "statusTone": "ok",
@@ -917,7 +985,7 @@
     {
       "id": "LC-7480",
       "title": "11 月复盘 / 12 月策略输入（12/23 16:30 前）",
-      "owner": "复盘分析",
+      "owner": "王莹的JZT复盘agent",
       "status": "done",
       "statusLabel": "已完成（Owner 状态确认）",
       "statusTone": "ok",
@@ -927,7 +995,7 @@
     {
       "id": "LC-7481",
       "title": "《12 月月度策略包 v1》从 0 重建（12/23 18:30 前）",
-      "owner": "策略优化",
+      "owner": "王莹的JZT策略agent",
       "status": "done",
       "statusLabel": "已完成（Owner 确认 v10 done）",
       "statusTone": "ok",
@@ -937,7 +1005,7 @@
     {
       "id": "LC-7843",
       "title": "京准通投放｜12 月月度基线 / 运行配置表 v1 写入与全团队同步（12/25 17:00 前）",
-      "owner": "数据运营",
+      "owner": "王莹的JZT数据agent",
       "status": "done",
       "statusLabel": "已完成（Owner 验收通过）",
       "statusTone": "ok",
@@ -947,7 +1015,7 @@
     {
       "id": "LC-8149",
       "title": "盯盘诊断看板迁移至独立仓库与独立 Cloudflare Pages 项目",
-      "owner": "京东投放盯盘诊断",
+      "owner": "王莹的JZT盯盘agent",
       "status": "done",
       "statusLabel": "已完成（Owner 王莹 12-29 10:29 验收 done）",
       "statusTone": "ok",
@@ -957,7 +1025,7 @@
     {
       "id": "LC-7006",
       "title": "京准通投放盯盘｜正式运行（2026-12-22 已启用）",
-      "owner": "盯盘诊断",
+      "owner": "王莹的JZT盯盘agent",
       "status": "in_progress",
       "statusLabel": "进行中（12-31 10:20 复盘 4/5 京准通+49 SKU；登录恢复后 12:20 第2轮验证；20:00 日终待执行）",
       "statusTone": "warn",
@@ -967,7 +1035,7 @@
     {
       "id": "LC-8305",
       "title": "2027-01 月度预算与投放策略制定",
-      "owner": "京东投放调度 Agent",
+      "owner": "王莹的调度agent",
       "status": "done",
       "statusLabel": "已完成（2027-01 月度链 4 阶段全 done；Owner 12-31 11:51「确认ok」；LC-8309 基线 v1 11:44:01 生效；4 阶段归档）",
       "statusTone": "warn",
@@ -977,7 +1045,7 @@
     {
       "id": "LC-8306",
       "title": "01_数据整理与预算基线",
-      "owner": "京东投放数据运营",
+      "owner": "王莹的JZT数据agent",
       "status": "done",
       "statusLabel": "已完成（Stage1 数据整理与预算基线；2 轮修订通过含 Owner 异动排序规则；归档 3 标准文件）",
       "statusTone": "warn",
@@ -987,7 +1055,7 @@
     {
       "id": "LC-8307",
       "title": "02_复盘分析与建议",
-      "owner": "京东投放复盘分析",
+      "owner": "王莹的JZT复盘agent",
       "status": "done",
       "statusLabel": "已完成（Stage2 复盘分析与建议；Owner 12-30 20:55 确认放行；按异动排序规则修订版；归档 1 标准 xlsx）",
       "statusTone": "warn",
@@ -997,7 +1065,7 @@
     {
       "id": "LC-8308",
       "title": "03_策略方案与目标制定",
-      "owner": "京东投放策略优化",
+      "owner": "王莹的JZT策略agent",
       "status": "done",
       "statusLabel": "已完成（Stage3 策略方案与目标制定 v3；Owner 确认→11:41 done；LC-8309 基线 v1 11:44 生效）",
       "statusTone": "warn",
@@ -1007,7 +1075,7 @@
     {
       "id": "LC-8309",
       "title": "04_月度基线写入与小队同步",
-      "owner": "京东投放数据运营",
+      "owner": "王莹的JZT数据agent",
       "status": "done",
       "statusLabel": "已完成（Stage4 月度基线写入与小队同步；基线 v1 11:44:01 写入并即刻生效；调度初验 11:49:45 通过；11:49 done）",
       "statusTone": "warn",
@@ -1017,7 +1085,7 @@
     {
       "id": "LC-8310",
       "title": "京东投放团队｜日常循环运行",
-      "owner": "京东投放调度 Agent",
+      "owner": "王莹的调度agent",
       "status": "cancelled",
       "statusLabel": "已取消（Owner A 方案收口：并入 LC-7006，日常循环统一由 LC-7006 承接）",
       "statusTone": "warn",
@@ -1027,7 +1095,7 @@
     {
       "id": "LC-8341",
       "title": "京东投放｜日常循环任务",
-      "owner": "京东投放盯盘诊断",
+      "owner": "王莹的JZT盯盘agent",
       "status": "backlog",
       "statusLabel": "未开始（backlog 容器；不单独触发；定时/执行/交付全部由子任务 LC-7006 承接）",
       "statusTone": "warn",
@@ -1037,7 +1105,7 @@
     {
       "id": "LC-8514",
       "title": "清理 LC-8307 误触回执评论（自查自删）",
-      "owner": "京东投放复盘分析",
+      "owner": "王莹的JZT复盘agent",
       "status": "cancelled",
       "statusLabel": "已取消（清理完成；自查自删 LC-8307 误触回执评论）",
       "statusTone": "warn",
@@ -1047,7 +1115,7 @@
     {
       "id": "LC-6999",
       "title": "品牌投放FS数据+AIPS数据日度更新",
-      "owner": "FS投放",
+      "owner": "王莹的FS数据agent",
       "status": "in_review",
       "statusLabel": "持续 in_review（12-31 FS+AIPS 更新 72/72 校验 PASS）",
       "statusTone": "ok",
@@ -1057,7 +1125,7 @@
     {
       "id": "LC-8425",
       "title": "FS日常监控调整表每日更新、审核、执行",
-      "owner": "FS投放",
+      "owner": "王莹的FS数据agent",
       "status": "in_review",
       "statusLabel": "持续 in_review（待审核清单已 @Owner 一次）",
       "statusTone": "ok",
@@ -1067,7 +1135,7 @@
     {
       "id": "LC-8413",
       "title": "FS日常监控 2026-12-30 15:00",
-      "owner": "FS投放",
+      "owner": "王莹的FS数据agent",
       "status": "in_review",
       "statusLabel": "待验收（12-30 15:00 FS日常监控）",
       "statusTone": "blue",
@@ -1077,7 +1145,7 @@
     {
       "id": "LC-8391",
       "title": "FS日常监控 2026-12-30 11:00",
-      "owner": "FS投放",
+      "owner": "王莹的FS数据agent",
       "status": "in_review",
       "statusLabel": "待验收（12-30 11:00 FS日常监控）",
       "statusTone": "blue",
@@ -1087,7 +1155,7 @@
     {
       "id": "LC-6998",
       "title": "品牌投放月度AIPS数据更新",
-      "owner": "FS投放",
+      "owner": "王莹的FS数据agent",
       "status": "todo",
       "statusLabel": "未开始",
       "statusTone": "gray",
@@ -1097,7 +1165,7 @@
     {
       "id": "LC-6129",
       "title": "品牌投放数据组",
-      "owner": "FS投放",
+      "owner": "王莹的FS数据agent",
       "status": "in_review",
       "statusLabel": "持续 in_review（品牌投放数据组）",
       "statusTone": "ok",
@@ -1375,5 +1443,248 @@
       "detail": "实测 `multica agent get`（12-31 11:00）：调度 2、数据运营 6、盯盘诊断 3（京准通投放盯盘+京东投放风控+盯盘诊断日常巡检与调整）、策略优化 1、复盘分析 1 = 13 项/5 活跃；归档 4 Agent 0 项；监测 Skill 12-28 已更新独立仓库/独立 Pages 规则+scores 契约硬校验+故障复盘；12-30 盯盘诊断新增《盯盘诊断日常巡检与调整》；V4/A/LC-8341 后 9 Agent 基准/流程链待 Owner 确认更新；数据运营相关 Skill 按 3 条新规则同步；Owner 12-30 回复标准已生效；下一周期评估沉淀「20:00 日终 dsh/发布超时防护/多专用配置登录态预检+并发错峰/钉钉表条数口径/非 Issue 运行来源/月度链闸门B提请只一次」检查项（规则/阈值变更需 Owner 审批）"
     }
   ],
-  "capsUpdatedAt": "2026-12-31 12:04"
+  "capsUpdatedAt": "2026-12-31 12:04",
+  "workflows": [
+    {
+      "seq": 1,
+      "name": "JD月度预算前数据整理包",
+      "chain": "月度运行链",
+      "frequency": "月 01–10号",
+      "sop": "有",
+      "status": "已跑通",
+      "canDelegate": "能",
+      "input": "商智 / 京准通 MTD + 业务预算表 + 商品/TOB 映射与预算口径",
+      "output": "预算前数据整理包（xlsx + json + 说明）",
+      "ownerText": "Owner +京东数据（王莹的JZT数据agent）",
+      "ownerAgent": "王莹的JZT数据agent",
+      "team": "王莹的投放小队+京东业务",
+      "note": "可持续优化提效；入口：LC-8306 https://mission.lechun.cc/lechun/issues/LC-8306（父 LC-8305，LC-8305 in_progress 12/31）；Agent：王莹的JZT数据agent。近7天：LC-8306 done（12/30 12:48，2027-01 数据整理包）；LC-7479 done（11月数据包+12月预算/基线）。产出：预算前数据整理包 xlsx/json/说明。验收：LC-8306 done。回滚：输出文件保留上一版，按版本回退。",
+      "link": "https://mission.lechun.cc/api/attachments/01a2ca3f-5da4-73b5-ac1a-de5a20ba938b/download"
+    },
+    {
+      "seq": 2,
+      "name": "JD月度预算前分析与建议",
+      "chain": "月度运行链",
+      "frequency": "月 01–10号",
+      "sop": "有",
+      "status": "已跑通",
+      "canDelegate": "能，需要加人工审批",
+      "input": "数据整理包 + 京准通数据看板",
+      "output": "复盘分析 + 动作建议",
+      "ownerText": "Owner + 京东复盘（王莹的JZT复盘agent）",
+      "ownerAgent": "王莹的JZT复盘agent",
+      "team": "王莹的投放小队+owner",
+      "note": "可持续优化提效；入口：LC-8307 https://mission.lechun.cc/lechun/issues/LC-8307（父 LC-8305）；Agent：王莹的JZT复盘agent。近7天：LC-8307 done（12/30 12:56）；LC-7480 done（11月复盘/12月策略输入）。产出：复盘分析与建议 xlsx。验收：LC-8307 / LC-7480 done。回滚：报告保留上一版。",
+      "link": "https://mission.lechun.cc/api/attachments/01a2ca3f-5da4-73b5-ac1a-de5a20ba938b/download"
+    },
+    {
+      "seq": 3,
+      "name": "JD月度策略方案与目标制定",
+      "chain": "月度运行链",
+      "frequency": "月 01–10号",
+      "sop": "有",
+      "status": "已跑通",
+      "canDelegate": "能，需要加人工审批",
+      "input": "数据整理包 + 复盘分析与建议 + Owner 备注",
+      "output": "策略方向 / 费用方案 / KPI / 投放预算表（5 店 sheet + 策略总览 + 投放指标统计）",
+      "ownerText": "Owner + 京东策略（王莹的JZT策略agent）",
+      "ownerAgent": "王莹的JZT策略agent",
+      "team": "王莹的投放小队+owner",
+      "note": "可持续优化提效；入口：LC-8308 https://mission.lechun.cc/lechun/issues/LC-8308；Agent：王莹的JZT策略agent。近7天：LC-8308 done（12/31 03:36）；LC-7481 done（12月策略包 v1）。产出：策略方案/投放预算表/说明/metadata/running config。验收：LC-8308 done；LC-8305 in_progress。回滚：策略版本可回到 Owner 确认版。",
+      "link": "https://mission.lechun.cc/api/attachments/01a2ca3f-5da4-73b5-ac1a-de5a20ba938b/download"
+    },
+    {
+      "seq": 4,
+      "name": "JD月度目标审批与基线写入同步",
+      "chain": "月度运行链",
+      "frequency": "月 01–10号",
+      "sop": "有",
+      "status": "已跑通",
+      "canDelegate": "能，需要加人工审批",
+      "input": "确认版策略",
+      "output": "月度基线 / 运行配置 v1 + 全队同一口径",
+      "ownerText": "Owner + 京东数据（王莹的JZT数据agent）",
+      "ownerAgent": "王莹的JZT数据agent",
+      "team": "王莹的投放小队+owner",
+      "note": "可持续优化提效；入口：LC-8309 https://mission.lechun.cc/lechun/issues/LC-8309；Agent：Owner + 王莹的JZT数据agent。近7天：LC-8309 in_progress（12/31 03:37，2027-01 基线写入）；LC-7843 done（12月基线 v1，12/26 生效）。产出：月度基线/运行配置 v1。验收：LC-7843 done；LC-8309 待完成。回滚：基线版本可回退上一正式版。",
+      "link": "https://mission.lechun.cc/api/attachments/01a2ca3f-5da4-73b5-ac1a-de5a20ba938b/download"
+    },
+    {
+      "seq": 5,
+      "name": "JD 日常盯盘巡查与看板更新",
+      "chain": "日常盯盘运行",
+      "frequency": "6 轮/日：10:20 / 12:20 / 14:20 / 16:20 / 18:20 / 20:00",
+      "sop": "半有",
+      "status": "部分跑通",
+      "canDelegate": "能",
+      "input": "统一目标 + 实时/昨日数据",
+      "output": "分时巡查记录 + 异常标记 + 看板更新",
+      "ownerText": "京东盯盘（王莹的JZT盯盘agent）",
+      "ownerAgent": "王莹的JZT盯盘agent",
+      "team": "王莹的投放小队",
+      "note": "调试进行中；入口：LC-7006 https://mission.lechun.cc/lechun/issues/LC-7006（父 LC-8341）；Agent：王莹的JZT盯盘agent；看板 https://monitor-dashboard-5b2.pages.dev/。近7天：12/29 6轮；12/31 10:20 第1轮（累计55轮）；产出：record/巡检图/看板/在线表。验收：日常循环 01/05 待验收。回滚：轮次可停用/回退。卡点：12/30 20:00 日终 run 失败（DeepSeek stream ended）；12/31 10:20 常温POP 京准通登录失效、商智 4 店登录失效（已通知重登），数据缺口不估算。",
+      "link": "https://monitor-dashboard-5b2.pages.dev/"
+    },
+    {
+      "seq": 6,
+      "name": "JD 调整 / 异常 / 动作输出与后台实操",
+      "chain": "日常盯盘运行",
+      "frequency": "3 次/日：10:20 / 14:20 / 18:20；审核通过后执行",
+      "sop": "没有",
+      "status": "部分跑通",
+      "canDelegate": "能，需要加人工审批",
+      "input": "看板 + 目标 + 策略方向；审核通过项",
+      "output": "在线表（按日期/时间/店铺；Owner 判断 + 规则沉淀）；执行前校验 + Owner L2 → 后台执行 + 回填 + 数据/复盘回流",
+      "ownerText": "Owner + 京东盯盘（王莹的JZT盯盘agent）",
+      "ownerAgent": "王莹的JZT盯盘agent",
+      "team": "王莹的投放小队+owner",
+      "note": "调试进行中；入口：LC-7006 https://mission.lechun.cc/lechun/issues/LC-7006；京准通日常监控与调整在线表（测试运行+持续完善中）：https://alidocs.dingtalk.com/i/nodes/R1zknDm0WR3E7GNduLyQoYv7VBQEx5rG?iframeQuery=entrance%3Ddata%26sheetId%3DmiBT4ho；Agent：Owner + 王莹的JZT盯盘agent。近7天：12/29 14:20/18:20 写入；12/31 10:20 新增 26 条、表内 116 条；Owner 判断 0 条、规则库为空。产出：需调整项/异常/动作记录。验收：未验收（Owner 未审核、规则未沉淀）。回滚：在线表记录可按版本/行恢复。卡点：后台实操未实际执行（执行能力未验证，按操作单+人工代执行）；Owner 判断/规则沉淀未开始。",
+      "link": "https://alidocs.dingtalk.com/i/nodes/R1zknDm0WR3E7GNduLyQoYv7VBQEx5rG?iframeQuery=entrance%3Ddata%26sheetId%3DmiBT4ho"
+    },
+    {
+      "seq": 7,
+      "name": "JD 数据源自动下载",
+      "chain": "独立运行/并行",
+      "frequency": "日 09:30 / 13:00（兜底轮）",
+      "sop": "有",
+      "status": "已跑通",
+      "canDelegate": "能",
+      "input": "京准通 / 商智",
+      "output": "数据源文件（20张报表）",
+      "ownerText": "京东数据（王莹的JZT数据agent）",
+      "ownerAgent": "王莹的JZT数据agent",
+      "team": "王莹的投放小队",
+      "note": "入口：LC-6609 https://mission.lechun.cc/lechun/issues/LC-6609；Agent：王莹的JZT数据agent。近7天：12/29 20/20 报表成功；12/31 03:18 in_review 更新。产出：20 张报表数据源。验收：in_review。回滚：源文件保留上一版。卡点：无（登录失效按人工重登处理）。",
+      "link": "https://mission.lechun.cc/lechun/issues/LC-6609"
+    },
+    {
+      "seq": 8,
+      "name": "JD 京准通看板维护",
+      "chain": "独立运行/并行",
+      "frequency": "日",
+      "sop": "有",
+      "status": "已跑通",
+      "canDelegate": "能",
+      "input": "数据源文件 / 更新数据 / 映射表",
+      "output": "京准通线上看板（jzt-dashboard）",
+      "ownerText": "京东数据（王莹的JZT数据agent）",
+      "ownerAgent": "王莹的JZT数据agent",
+      "team": "王莹的投放小队",
+      "note": "入口：LC-5879 https://mission.lechun.cc/lechun/issues/LC-5879；Agent：王莹的JZT数据agent；看板 https://jzt-dashboard-git.pages.dev/。近7天：LC-5879 in_review（12/30 02:40 更新）。产出：京准通线上看板。验收：in_review。回滚：看板版本/commit 可回退。卡点：无。",
+      "link": "https://mission.lechun.cc/lechun/issues/LC-5879"
+    },
+    {
+      "seq": 9,
+      "name": "JD 费用进度与目标达成统计",
+      "chain": "独立运行/并行",
+      "frequency": "日 11:00 / 15:00（兜底轮）",
+      "sop": "有",
+      "status": "已跑通",
+      "canDelegate": "能",
+      "input": "费用 + 目标 + 消耗",
+      "output": "进度统计 + 钉钉汇报 + 进度图",
+      "ownerText": "京东数据（王莹的JZT数据agent）",
+      "ownerAgent": "王莹的JZT数据agent",
+      "team": "王莹的投放小队",
+      "note": "入口：LC-6604 https://mission.lechun.cc/lechun/issues/LC-6604、LC-7347 https://mission.lechun.cc/lechun/issues/LC-7347；Agent：王莹的JZT数据agent。近7天：LC-6604 in_review（12/31 03:19）；LC-7347 in_review（12/31 02:42）。产出：每日费用进度统计+钉钉汇报+进度图。验收：in_review。回滚：统计文件保留上一版。卡点：无。",
+      "link": "https://mission.lechun.cc/lechun/issues/LC-6604、LC-7347"
+    },
+    {
+      "seq": 10,
+      "name": "JD 周度 / 月度 / 临时专项投放复盘",
+      "chain": "独立运行/并行",
+      "frequency": "周 / 月（完整自然月）/ 按需触发",
+      "sop": "没有",
+      "status": "未跑通",
+      "canDelegate": "能，需要加人工审批",
+      "input": "业务数据 + 看板 / 周·月复盘数据包（周：上一完整周；月：上一完整自然月）；临时专项需求 + 指定产品/范围（新品、特殊情况、新品调研老品、采销沟通等）",
+      "output": "周/月/专项复盘报告 + 动作建议",
+      "ownerText": "Owner + 京东复盘（王莹的JZT复盘agent）",
+      "ownerAgent": "王莹的JZT复盘agent",
+      "team": "王莹的投放小队+owner+京东业务",
+      "note": "优先级靠后；入口：LC-7480 https://mission.lechun.cc/lechun/issues/LC-7480、LC-8307 https://mission.lechun.cc/lechun/issues/LC-8307；Agent：Owner + 王莹的JZT复盘agent。近7天：LC-7480 done（12/25 月度复盘）；LC-8307 done（12/30 12:56 月度预算前复盘）。产出：月度复盘报告/建议。验收：月度已交付。回滚：报告保留上一版。卡点：周度机制与临时/专项复盘模板未固化（计划 01/15 前），当前主要跑月度复盘。",
+      "link": "https://mission.lechun.cc/lechun/issues/LC-7480、LC-8307"
+    },
+    {
+      "seq": 11,
+      "name": "团队-Agent 运行监测 / 能力评估与优化闭环（含日报 / 周报 / 月报）",
+      "chain": "独立运行/并行",
+      "frequency": "日 / 周 / 月度看板，周 / 月触发能力评估",
+      "sop": "半有",
+      "status": "已跑通",
+      "canDelegate": "能",
+      "input": "运行记录 / 评分 / 异常 / 扣分 / 整改台账 / skill数量",
+      "output": "运行监测看板 + 日报/周报/月报 + 能力评估 + 整改督办 + 优化建议",
+      "ownerText": "Owner + 整体调度（王莹的调度agent）",
+      "ownerAgent": "王莹的调度agent",
+      "team": "王莹的投放小队",
+      "note": "可持续优化提效；入口：LC-7023 https://mission.lechun.cc/lechun/issues/LC-7023、LC-7024 https://mission.lechun.cc/lechun/issues/LC-7024；看板 https://agent-monitor-git.pages.dev/；Agent：王莹的调度agent。近7天：LC-7023 in_review（12/31 03:07 日报）；LC-7024 in_review（12/30 10:02；12/31 首期月报）。产出：运行监测看板+日报/周报/月报。验收：in_review。回滚：看板 commit/报告版本可回退。卡点：能力评估标准与辅导闭环待完善（不影响监测/日报运行）。",
+      "link": "https://agent-monitor-git.pages.dev/"
+    },
+    {
+      "seq": 12,
+      "name": "品牌-FS 数据日度更新",
+      "chain": "独立运行/并行",
+      "frequency": "日",
+      "sop": "有",
+      "status": "已跑通",
+      "canDelegate": "能",
+      "input": "聚光 FS 计划/笔记报表 + AIPS",
+      "output": "底表 + 钉钉在线表 3 sheets + 校验",
+      "ownerText": "品牌数据（王莹的FS数据agent）",
+      "ownerAgent": "王莹的FS数据agent",
+      "team": "王莹的投放小队+兴月",
+      "note": "需要补充实际桌面录屏；入口：LC-6999 https://mission.lechun.cc/lechun/issues/LC-6999；Agent：王莹的FS数据agent。近7天：LC-6999 in_review（12/31 03:38，FS+AIPS 日度更新）；92/92 校验 PASS（数据日 12/28）。产出：FS 底表+钉钉在线表 3 sheets+校验。验收：in_review。回滚：底表/在线表版本可回退。卡点：无。",
+      "link": "https://mission.lechun.cc/lechun/issues/LC-6999"
+    },
+    {
+      "seq": 13,
+      "name": "品牌FS投放盯盘（待建，含FS费用管控、笔记状态检测、投放效果监测与调优、看板）",
+      "chain": "独立运行/并行",
+      "frequency": "日 （轮次待定，预估需3轮）；",
+      "sop": "没有",
+      "status": "部分跑通",
+      "canDelegate": "能，需要加人工审批",
+      "input": "品牌目标 + FS 数据 / 预算 + 消耗",
+      "output": "盯盘异常 + 调整项 + 建议；FS 费用进度与预算审核清单（钉钉在线表）→ Owner 确认 → 回填",
+      "ownerText": "Owner + 品牌盯盘（P1 待建，暂无后台 Agent）",
+      "ownerAgent": "品牌盯盘（待建）",
+      "team": "王莹的投放小队+owner+兴月+ISA",
+      "note": "调试进行中；入口：LC-8425 https://mission.lechun.cc/lechun/issues/LC-8425（FS日常监控调整表每日更新、审核、执行，in_review 12/31 03:07）、LC-8413/LC-8391（FS日常监控 11:00/15:00，in_review）、LC-6999；Agent：Owner + 品牌盯盘（P1 待建，暂无后台 Agent）；当前由王莹的FS数据agent承接 FS 日常监控。近7天：FS 日常监控/费用管控运行中。产出：FS 监控调整表/费用审核清单。验收：in_review。回滚：在线表/底表版本可回退。卡点：品牌盯盘 Agent 未建（01/08 试点、01/15 首版验收）；笔记状态检测/效果调优/看板部分尚未独立运行。",
+      "link": "https://mission.lechun.cc/lechun/issues/LC-8425（FS日常监控调整表每日更新、审核、执行"
+    },
+    {
+      "seq": 14,
+      "name": "品牌-AIPS 月度看板",
+      "chain": "独立运行/并行",
+      "frequency": "月（次月第一周内）",
+      "sop": "有",
+      "status": "已跑通",
+      "canDelegate": "能",
+      "input": "灵犀 11 类目 AIPS",
+      "output": "月度变化归因看板",
+      "ownerText": "品牌数据（王莹的FS数据agent）",
+      "ownerAgent": "王莹的FS数据agent",
+      "team": "王莹的投放小队",
+      "note": "增加实际桌面录屏；入口：LC-6998 https://mission.lechun.cc/lechun/issues/LC-6998；Agent：王莹的FS数据agent；看板 https://aips-dashboard-git.pages.dev/。近7天：2026-11 月 AIPS 看板已维护；2026-12 数据待月末，LC-6998 todo（12/22）。产出：AIPS 月度变化归因看板。验收：历史月已交付，2026-12 待月末。回滚：看板版本/commit 可回退。卡点：2026-12 数据月末才可得。",
+      "link": "https://mission.lechun.cc/lechun/issues/LC-6998"
+    },
+    {
+      "seq": 15,
+      "name": "AI内容裂变",
+      "chain": "协同运行",
+      "frequency": "月",
+      "sop": "没有",
+      "status": "未跑通",
+      "canDelegate": "能，需要加人工审批",
+      "input": "待定",
+      "output": "待定",
+      "ownerText": "待创建",
+      "ownerAgent": "待创建",
+      "team": "王莹的投放小队+owner+兴月+ISA",
+      "note": "随团队策略+能力建设齐步走；入口：无（负责待创建）。近7天：无运行记录、无产出。验收：无。回滚：无。卡点：负责 Agent 待创建；频率为月但输入/输出/SOP 未定义，未建立运行与验收机制。",
+      "link": ""
+    }
+  ],
+  "workflowSnapshot": "工作流在线表 12-31 快照（15 项）"
 }
