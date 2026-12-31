@@ -42,7 +42,7 @@ button{font:inherit;color:inherit}
 .top-link{color:var(--lc-ink-2);text-decoration:none;padding:3px 7px;border-radius:3px;cursor:pointer;font-size:10px;background:transparent;border:0}
 .top-link:hover{background:var(--lc-hover);color:var(--lc-accent)}
 .page{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:var(--lc-gap);padding:var(--lc-gap)}
-.hero{flex:0 0 80px;background:#fff;border-radius:var(--lc-radius);display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2.45fr);gap:10px;padding:8px 10px;min-width:0}
+.hero{flex:0 0 64px;background:#fff;border-radius:var(--lc-radius);display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:6px 10px;min-width:0}
 .hero .concl{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px;border-right:1px solid var(--mon-line);padding-right:10px}
 .hero .cl-top{display:flex;align-items:center;gap:6px;font-size:9.5px;color:var(--lc-ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero .cl-v{font-size:12px;font-weight:500;line-height:1.45;color:var(--lc-ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -407,10 +407,6 @@ button{font:inherit;color:inherit}
   </header>
   <main class="page">
     <section class="hero">
-      <div class="concl">
-        <div class="cl-top"><span id="dayLabel">第 — 天</span><span class="dot n"></span><span id="windowLabel">窗口 —</span></div>
-        <div class="cl-v" id="conclusion">—</div>
-      </div>
       <div class="kpis" id="kpis"></div>
     </section>
     <div class="workspace">
@@ -638,10 +634,12 @@ window.__MONITOR_MONTHLY__ = {"2026-12":{"kind":"monthly","key":"2026-12","label
     $("snapPill").setAttribute("data-tip", "数据窗口：" + d.window + "；基线：" + d.baseline + "；每日 11:00–17:00 每小时更新一次（18:00 前仅呈现最新一次结果），18:30 当日最后一次更新并汇报");
     $("updatedText").textContent = "更新 " + (d.updatedAtLabel || d.snapshot || "");
     $("updatedText").setAttribute("data-tip", "看板更新：" + (d.updatedAtLabel || d.snapshot || "—") + "；每日 11:00–17:00 每小时更新一次，18:30 当日最后一次更新并汇报");
-    $("dayLabel").textContent = d.day ? "第 " + d.day + " 天 · " + d.date : d.date;
-    $("windowLabel").textContent = "对比基线 " + (d.baseline || "—");
-    $("conclusion").textContent = d.conclusion || "";
-    $("conclusion").setAttribute("data-tip", d.conclusion || "");
+    if ($("dayLabel")) $("dayLabel").textContent = d.day ? "第 " + d.day + " 天 · " + d.date : d.date;
+    if ($("windowLabel")) $("windowLabel").textContent = "对比基线 " + (d.baseline || "—");
+    if ($("conclusion")){
+      $("conclusion").textContent = d.conclusion || "";
+      $("conclusion").setAttribute("data-tip", d.conclusion || "");
+    }
     var menu = $("dateMenu");
     menu.innerHTML = DATES.map(function(k){
       var dd = DAYS[k];
@@ -1423,7 +1421,7 @@ window.__MONITOR_MONTHLY__ = {"2026-12":{"kind":"monthly","key":"2026-12","label
   function render(){
     var d = day();
     if (!d){
-      $("conclusion").textContent = "暂无监测数据：等待 11:00–17:00 每小时更新或 18:30 当日最终更新生成。";
+    if ($("conclusion")) $("conclusion").textContent = "暂无监测数据：等待 11:00–17:00 每小时更新或 18:30 当日最终更新生成。";
       return;
     }
     var s = currentScore(d);
