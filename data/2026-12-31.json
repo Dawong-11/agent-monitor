@@ -14,7 +14,7 @@
     {
       "label": "已验证 Agent",
       "value": "6 / 6",
-      "sub": "活跃 6/6：调度、数据运营、盯盘诊断、策略优化、复盘分析、FS投放（4 个已归档不计入活跃）",
+      "sub": "在役 6/6：王莹的调度agent、王莹的JZT数据agent、王莹的JZT盯盘agent、王莹的JZT策略agent、王莹的JZT复盘agent、王莹的FS数据agent；另 2 个待建/待创建占位（品牌盯盘、AI内容裂变，不计入已验证分母）",
       "tone": "ok"
     },
     {
@@ -375,6 +375,84 @@
       "workflowNames": [
         "品牌-FS 数据日度更新",
         "品牌-AIPS 月度看板"
+      ]
+    },
+    {
+      "agent": "品牌盯盘（待建）",
+      "card": "品牌盯盘",
+      "group": "品牌投放（待建 P1）",
+      "boundary": "待建（P1）；当前由王莹的FS数据agent承接 FS 费用管控/审核清单；不执行投放动作",
+      "skillCount": 0,
+      "level": "待建",
+      "score": null,
+      "verified": false,
+      "observe": false,
+      "self": false,
+      "state": "待建（P1）",
+      "stateTone": "warn",
+      "sample": "待建（暂无后台 Agent）",
+      "dims": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "E": 0
+      },
+      "abilities": [
+        "FS费用管控",
+        "笔记状态检测",
+        "投放效果监测与调优",
+        "看板"
+      ],
+      "skills": [],
+      "evidence": [
+        "工作流在线表：品牌FS投放盯盘（待建，含FS费用管控、笔记状态检测、投放效果监测与调优、看板）状态=部分跑通",
+        "当前由王莹的FS数据agent承接 FS 费用管控/审核清单（LC-8425 / LC-8413 / LC-8391 / LC-6999）"
+      ],
+      "deductions": [],
+      "gaps": [
+        "P1 待建，暂无后台 Agent；目标 01/08 试点、01/15 首版验收；建成后纳入评分"
+      ],
+      "workflowCount": 1,
+      "workflowNames": [
+        "品牌FS投放盯盘（待建，含FS费用管控、笔记状态检测、投放效果监测与调优、看板）"
+      ]
+    },
+    {
+      "agent": "AI内容裂变（待创建）",
+      "card": "AI内容裂变",
+      "group": "协同运行（待创建）",
+      "boundary": "待创建；负责人 / 输入输出 / SOP 未定义",
+      "skillCount": 0,
+      "level": "待创建",
+      "score": null,
+      "verified": false,
+      "observe": false,
+      "self": false,
+      "state": "待创建",
+      "stateTone": "gray",
+      "sample": "待创建",
+      "dims": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "E": 0
+      },
+      "abilities": [
+        "待定义"
+      ],
+      "skills": [],
+      "evidence": [
+        "工作流在线表：AI内容裂变，owner=待创建，状态=未跑通；无运行记录、无产出"
+      ],
+      "deductions": [],
+      "gaps": [
+        "负责 Agent 待创建；频率为月但输入/输出/SOP 未定义，未建立运行与验收机制"
+      ],
+      "workflowCount": 1,
+      "workflowNames": [
+        "AI内容裂变"
       ]
     }
   ],
@@ -860,6 +938,53 @@
       ]
     },
     {
+      "agent": "品牌盯盘（待建）",
+      "group": "品牌投放（待建 P1）",
+      "skills": 0,
+      "skillNames": [],
+      "tasks": 0,
+      "taskStates": "待建（暂无后台 Agent；当前由王莹的FS数据agent承接 FS 费用管控/审核清单）",
+      "runs": 0,
+      "completed": 0,
+      "failed": 0,
+      "cancelled": 0,
+      "running": 0,
+      "successRate": null,
+      "successText": "未验证",
+      "abilities": [
+        "FS费用管控",
+        "笔记状态检测",
+        "投放效果监测与调优",
+        "看板"
+      ],
+      "workflowCount": 1,
+      "workflowNames": [
+        "品牌FS投放盯盘（待建，含FS费用管控、笔记状态检测、投放效果监测与调优、看板）"
+      ]
+    },
+    {
+      "agent": "AI内容裂变（待创建）",
+      "group": "协同运行（待创建）",
+      "skills": 0,
+      "skillNames": [],
+      "tasks": 0,
+      "taskStates": "待创建（无运行/无产出）",
+      "runs": 0,
+      "completed": 0,
+      "failed": 0,
+      "cancelled": 0,
+      "running": 0,
+      "successRate": null,
+      "successText": "未验证",
+      "abilities": [
+        "待定义"
+      ],
+      "workflowCount": 1,
+      "workflowNames": [
+        "AI内容裂变"
+      ]
+    },
+    {
       "agent": "合计",
       "total": true,
       "tasks": 28,
@@ -887,7 +1012,7 @@
         "京东投放月度预算策略与目标制定",
         "京东投放预算前复盘分析与建议"
       ],
-      "card": "6 张"
+      "card": "8 张（6 在役 + 2 待建/待创建）"
     }
   ],
   "tasks": [
@@ -1680,7 +1805,7 @@
       "input": "待定",
       "output": "待定",
       "ownerText": "待创建",
-      "ownerAgent": "待创建",
+      "ownerAgent": "AI内容裂变（待创建）",
       "team": "王莹的投放小队+owner+兴月+ISA",
       "note": "随团队策略+能力建设齐步走；入口：无（负责待创建）。近7天：无运行记录、无产出。验收：无。回滚：无。卡点：负责 Agent 待创建；频率为月但输入/输出/SOP 未定义，未建立运行与验收机制。",
       "link": ""
