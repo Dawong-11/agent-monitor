@@ -683,7 +683,6 @@ window.__MONITOR_MONTHLY__ = {"2026-12":{"kind":"monthly","key":"2026-12","label
         "\n工作流 " + (s.workflowCount != null ? s.workflowCount : 0) + " 项" + ((s.workflowNames || []).length ? "：" + s.workflowNames.join(" / ") : "");
       return '<div class="tile' + (s.agent === state.agent ? " on" : "") + '" data-agent="' + esc(s.agent) + '" data-tip="' + esc(tipTxt) + '">' +
         '<div class="tile-head"><span class="nm">' + esc(s.agent) + '</span><span class="pill ' + gradeTone(s.level) + '">' + esc(s.level) + '</span></div>' +
-        '<div class="tile-meta">Skill ' + esc(caps.skillCount) + ' · 工作流 ' + esc(s.workflowCount != null ? s.workflowCount : 0) + ' 项</div>' +
         '<div class="sc">' + scoreTxt + '<small>/100</small></div>' +
         '<span class="bar"><i class="' + toneForPct(s.score) + '" style="width:' + Math.max(0, Math.min(100, Number(s.score))).toFixed(1) + '%"></i></span>' +
         '</div>';
