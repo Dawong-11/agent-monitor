@@ -780,13 +780,13 @@ window.__MONITOR_MONTHLY__ = {"2026-12":{"kind":"monthly","key":"2026-12","label
     }).join("");
     $("flowBody").innerHTML =
       '<div class="flow-wrap">' +
-        '<div class="donut-wrap" data-tip="' + esc("全流程流畅度 " + f.score + " / 100 · " + f.grade + "（" + (f.label || "") + "）· " + (f.snapshot || "")) + '">' +
+        '<div class="donut-wrap" data-tip="' + esc("全流程流畅度 " + f.score + " / 100 · " + f.grade + " · " + (f.snapshot || "")) + '">' +
           '<svg viewBox="0 0 104 104" aria-hidden="true">' +
             '<circle cx="52" cy="52" r="44" fill="none" stroke="#eef1f6" stroke-width="9"></circle>' +
             '<circle cx="52" cy="52" r="44" fill="none" stroke="' + stroke + '" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + (c * pct / 100).toFixed(1) + ' ' + c.toFixed(1) + '"></circle>' +
           '</svg>' +
           '<div class="donut-center"><span class="num">' + esc(f.score) + '</span><span class="of">/ 100</span>' +
-            '<span class="pill ' + (f.grade === "A" ? "ok" : f.grade === "B" ? "blue" : f.grade === "C" ? "warn" : "bad") + '">' + esc(f.grade) + ' · ' + esc(f.label || "") + '</span></div>' +
+            '<span class="pill ' + (f.grade === "A" ? "ok" : f.grade === "B" ? "blue" : f.grade === "C" ? "warn" : "bad") + '">' + esc(f.grade) + '</span></div>' +
         '</div>' +
         '<div class="flow-dims">' + dims + '</div>' +
       '</div>';
